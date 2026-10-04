@@ -13,11 +13,21 @@ public class PlayerCont : MonoBehaviour
         eventBus = GameManager.Instance.eventBus;
         _playerMove.Initialize(_playerAnim);
         eventBus.OnMovePressed += OnMove;
-        
+        eventBus.OnLeftMouseButtonPressed += OnLeftMouseButton;
+        eventBus.OnFPressed += OnF;
+        eventBus.OnSpacePressed += OnSpace;
+        eventBus.OnShiftPressed += OnShift;
+        eventBus.OnLookPressed += OnLook; 
+
     }
     private void OnDisable()
     {
         eventBus.OnMovePressed -= OnMove;
+        eventBus.OnLeftMouseButtonPressed -= OnLeftMouseButton;
+        eventBus.OnFPressed -= OnF;
+        eventBus.OnSpacePressed -= OnSpace;
+        eventBus.OnShiftPressed -= OnShift;
+        eventBus.OnLookPressed -= OnLook;
     }
 
     private void OnMove(Vector2 move)
@@ -35,11 +45,11 @@ public class PlayerCont : MonoBehaviour
     {
 
     }
-    private void OnLook()
+    private void OnLook(Vector2 look)
     {
 
     }
-    private void OnShift()
+    private void OnShift(bool isPressed)
     {
 
     }

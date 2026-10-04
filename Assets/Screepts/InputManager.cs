@@ -5,14 +5,7 @@ using static UnityEngine.InputSystem.InputAction;
 public class InputManager : MonoBehaviour
 {
     private EventBus _eventBus;
-    //public static event Action OnSpacePressed;
-    //public static event Action OnLeftMouseButtonPressed;
-    //public static event Action<bool> OnShiftPressed;
-    //public static event Action OnFPressed;
-    //public static event Action<bool> OnLeftMouseButtonPressedDown;
-    //public static event Action<Vector2> OnMovementPressed;
-    //public static event Action<Vector2> OnLookPressed;
-
+  
     public void Initialized(EventBus eventBus )
     {
         _eventBus = eventBus;
