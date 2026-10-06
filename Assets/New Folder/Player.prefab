@@ -105,6 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e09ed457f87811f4d8c288ace025d785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnim
+  _anim: {fileID: 3473398720740568990}
 --- !u!54 &522841005883922112
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -197,6 +198,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc3d2d93bff7065459cde70e0e572cbb, type: 3}
+--- !u!95 &3473398720740568990 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: dc3d2d93bff7065459cde70e0e572cbb, type: 3}
+  m_PrefabInstance: {fileID: 7014752321842778639}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7409496088043091428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: dc3d2d93bff7065459cde70e0e572cbb, type: 3}

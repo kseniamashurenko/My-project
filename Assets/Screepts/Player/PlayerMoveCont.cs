@@ -22,7 +22,7 @@ public class PlayerMoveCont : MonoBehaviour
     }
     public void GetShiftInput(bool isPresed)
     {
-
+        _shiftInput= isPresed;
     }
     public void GetSpaceInput()
     {
@@ -32,7 +32,19 @@ public class PlayerMoveCont : MonoBehaviour
 
     private void Move()
     {
-
+        bool isMoving = _moveInput.sqrMagnitude > 0.1f;
+        if (isMoving&&!_shiftInput)
+        {
+            _currentSpeed = _walkingSpeed;
+        }
+        else if (isMoving && _shiftInput)
+        {
+            _currentSpeed = _runningSpeed;
+        }
+        else
+        {
+            _currentSpeed = 0;
+        }
     }
     private void Update()
     {
@@ -41,6 +53,6 @@ public class PlayerMoveCont : MonoBehaviour
     }
     private void UpdateAnim()
     {
-
+        _playerAnim.RunningAnim(_currentSpeed, _moveInput);
     }
 }
