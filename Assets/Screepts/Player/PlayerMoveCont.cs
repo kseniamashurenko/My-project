@@ -4,6 +4,11 @@ public class PlayerMoveCont : MonoBehaviour
 {
     private Vector2 _moveInput;
     private bool _shiftInput;
+   private bool _isGrounded;
+   private bool _isSpacePressed;
+
+    [SerializeField] private float _jumpForce;
+
     private PlayerAnim _playerAnim;
     [Header("Move Input")]
     [SerializeField] private Rigidbody _rb;
@@ -26,14 +31,29 @@ public class PlayerMoveCont : MonoBehaviour
     }
     public void GetSpaceInput()
     {
-
+        _isSpacePressed = true;
     }
     #endregion
 
     private void Move()
     {
+        CalculateSpeed();
+        float moveX= _moveInput.x*transform.right.x*_currentSpeed*Time.fixedDeltaTime; 
+        float moveZ =_moveInput.y*transform.forward.z*_currentSpeed*Time.fixedDeltaTime;
+        float moveY = _rb.linearVelocity.y;
+        if (_isSpacePressed && _isGrounded)
+        {
+            moveY = _jumpForce;
+            _isSpacePressed = false;
+        }
+        Vector3 linearVelocity = new Vector3(moveX, moveY, moveZ);
+        _rb.linearVelocity= linearVelocity;
+    }
+
+    private void CalculateSpeed()
+    {
         bool isMoving = _moveInput.sqrMagnitude > 0.1f;
-        if (isMoving&&!_shiftInput)
+        if (isMoving && !_shiftInput)
         {
             _currentSpeed = _walkingSpeed;
         }
@@ -46,6 +66,7 @@ public class PlayerMoveCont : MonoBehaviour
             _currentSpeed = 0;
         }
     }
+
     private void Update()
     {
         Move();
@@ -54,5 +75,22 @@ public class PlayerMoveCont : MonoBehaviour
     private void UpdateAnim()
     {
         _playerAnim.RunningAnim(_currentSpeed, _moveInput);
+    }
+    public void GetGroundedInfo(bool t)
+    {
+       
+        _isGrounded = t;
+        if( !_isGrounded)
+        {
+            _isSpacePressed = false;
+        } 
+    }
+    public void GetJumpInput()
+    {
+        if (!_isGrounded)
+        {
+            return;
+        }
+        _isSpacePressed = true;
     }
 }

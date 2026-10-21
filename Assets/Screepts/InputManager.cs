@@ -54,10 +54,10 @@ public class InputManager : MonoBehaviour
             Vector2 look = context.ReadValue<Vector2>();
             _eventBus.TriggerLook(look);
         }
-        if (context.canceled)
-        {
-            _eventBus.TriggerLook(Vector2.zero);
-        }
+        //if (context.canceled)
+        //{
+        //    _eventBus.TriggerLook(Vector2.zero);
+        //}
     }
     public void OnShiftPressede(CallbackContext context)
     {
