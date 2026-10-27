@@ -49,7 +49,10 @@ public class PlayerMoveCont : MonoBehaviour
         Vector3 linearVelocity = new Vector3(moveX, moveY, moveZ);
         _rb.linearVelocity= linearVelocity;
     }
-
+    public void GetShiftInfo(bool g)
+    {
+        _shiftInput = g;
+    }
     private void CalculateSpeed()
     {
         bool isMoving = _moveInput.sqrMagnitude > 0.1f;

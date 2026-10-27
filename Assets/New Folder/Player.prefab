@@ -230,7 +230,7 @@ MonoBehaviour:
   _jumpForce: 5
   _rb: {fileID: 522841005883922112}
   _walkingSpeed: 100
-  _runningSpeed: 100
+  _runningSpeed: 500
 --- !u!114 &3363911284431798602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,6 +248,7 @@ MonoBehaviour:
   _maxCameraYaw: 60
   _maxPitch: 90
   _returnSpeed: 3
+  _returnDelay: 50
 --- !u!114 &2969264582897758507
 MonoBehaviour:
   m_ObjectHideFlags: 0

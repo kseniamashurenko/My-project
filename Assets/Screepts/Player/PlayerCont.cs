@@ -59,6 +59,7 @@ public class PlayerCont : MonoBehaviour
     {
         if (_isDead) return;
         Debug.Log(isPressed);
+        _playerMove.GetShiftInfo(isPressed);
     }
     private void OnLeftMouseButton()
     {
