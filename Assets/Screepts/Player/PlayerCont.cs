@@ -54,6 +54,7 @@ public class PlayerCont : MonoBehaviour
     {
         if (_isDead) return;
         _playerCamCont.RotateCamera(look);
+        _playerMove.GetLookInfo(look);
     }
     private void OnShift(bool isPressed)
     {

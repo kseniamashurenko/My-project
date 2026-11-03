@@ -23,15 +23,21 @@ public class PlayerCameraCont : MonoBehaviour
     }
     public void RotateCamera(Vector2 input)
     {
-        if (input.sqrMagnitude < 0.1f) return;
+        if (input.sqrMagnitude < 0.1f) 
+        {
+        //    _rotationX = 0f;
+        //    _rotationY = 0f;
+            return;
+
+        }
+       
         _rotationX -= input.y * _rotationSpeed;
         _rotationY += input.x * _rotationSpeed;
 
-        Debug.Log($"rotation {_currentRotationX}");
         _rotationX = Mathf.Clamp(_rotationX, -_maxCameraYaw, _maxCameraYaw);
         _rotationY = Mathf.Clamp(_rotationY, -_maxPitch, _maxPitch);
 
-        _cameraPivot.localRotation = Quaternion.Euler(_rotationX, _rotationY, 0);
+      //  _cameraPivot.localRotation = Quaternion.Euler(_rotationX, _rotationY, 0);
 
         _lastActionTimer = Time.time;
     }
@@ -43,8 +49,8 @@ public class PlayerCameraCont : MonoBehaviour
     {
         if (Time.time - _lastActionTimer < _returnDelay) return;
         
-            _rotationX = Mathf.MoveTowards(_rotationX, 0, _returnSpeed*Time.deltaTime);
-            _rotationY = Mathf.MoveTowards(_rotationY, 0, _returnSpeed*Time.deltaTime);
+            _rotationX = Mathf.Lerp(_rotationX, 0, _returnSpeed*Time.deltaTime);
+            _rotationY = Mathf.Lerp(_rotationY, 0, _returnSpeed*Time.deltaTime);
         
     }
 }

@@ -231,6 +231,7 @@ MonoBehaviour:
   _rb: {fileID: 522841005883922112}
   _walkingSpeed: 100
   _runningSpeed: 500
+  _rotationSpeed: 40
 --- !u!114 &3363911284431798602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,10 +246,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraCont
   _cameraPivot: {fileID: 3158976317234294362}
   _rotationSpeed: 2
-  _maxCameraYaw: 60
+  _maxCameraYaw: 90
   _maxPitch: 90
   _returnSpeed: 3
-  _returnDelay: 50
+  _returnDelay: 1
 --- !u!114 &2969264582897758507
 MonoBehaviour:
   m_ObjectHideFlags: 0
