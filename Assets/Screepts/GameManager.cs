@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -19,11 +19,11 @@ public class GameManager : MonoBehaviour
         }
         DontDestroyOnLoad(this);
         Instance = this;
-        OnChangeScene(SceneList.game);
+        //OnChangeScene(SceneList.game);
         eventBus = new EventBus();
         inputManager.Initialized(eventBus);
         eventBus.OnGameStateChangeRequest += ChangeGameState;
-        ChangeGameState(GameState.mainMenu);
+        ChangeGameState(GameState.game);
 
     }
     private void OnChangeScene(string name)

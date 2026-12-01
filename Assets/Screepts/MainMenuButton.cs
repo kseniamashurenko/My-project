@@ -36,7 +36,7 @@ public class MainMenuButton : DefalutButton, IPointerEnterHandler, IPointerExitH
     }
     private void SendEvent()
     {
-        event_Bus.OnButtonClickTrigger(_Type);
+       // event_Bus.OnButtonClickTrigger(_Type);
     }
     private void PLayClickAnim()
     {
