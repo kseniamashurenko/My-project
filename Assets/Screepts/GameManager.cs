@@ -22,7 +22,8 @@ public class GameManager : MonoBehaviour
         OnChangeScene(SceneList.game);
         eventBus = new EventBus();
         inputManager.Initialized(eventBus);
-        OnChangeScene(SceneList.game);
+        eventBus.OnGameStateChangeRequest += ChangeGameState;
+        ChangeGameState(GameState.mainMenu);
 
     }
     private void OnChangeScene(string name)
@@ -32,7 +33,21 @@ public class GameManager : MonoBehaviour
     private void ChangeGameState(GameState state)
     {
         if (currentGameState == state) return;
+        switch (state)
+        {
+            case GameState.mainMenu:
+                OnChangeScene(SceneList.mainMenu);
+                break;
+            case GameState.game: 
+                OnChangeScene(SceneList.game);
+                break;
+            case GameState.loading:
+                OnChangeScene(SceneList.loading);
+                break;
+        }
+
         currentGameState = state;
+        eventBus.TriggerGameChange(state);
     }
 
   
@@ -41,5 +56,6 @@ public enum GameState
 {
     system = 0,
     game=1,
-    mainMenu=2
+    mainMenu=2,
+    loading =3
 }
